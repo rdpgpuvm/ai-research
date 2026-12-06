@@ -1,101 +1,105 @@
-# 🔬 Agentic AI & Generative AI Research Report — Saturday, December 5, 2026
+# 🔬 Agentic AI & Generative AI Research Report — Sunday, December 6, 2026
 
-*Compiled Saturday, December 5, 2026 (America/Los_Angeles) from a fresh research pass on December 4–5, 2026. Today's edition leads with the two stories the December 4 report could not have covered: **the WSJ report that OpenAI's annualized revenue has stalled at ~$50B — roughly flat since September and ~20% below its internal Q4 target, blamed largely on the weak GPT-6.2 debut**; and **Anthropic Chief Science Officer Jared Kaplan publishing Claude's full pretraining loss curve — most 2026 Claude models trained under 10²⁶ FLOPs — in a direct rebuttal to OpenAI's proposal of industry-wide pretraining loss caps**. Also new: **CISA's December 4 KEV additions of Azure API Management Classic CVE-2026-139934 (CVSS 9.8, unauthenticated, exploited in Norway's energy sector) and two PingIDM flaws with a 3-day federal due date**; **Google Research's commitment-tuning method for training reasoning models without annotated rationales**; and the **CellGemma open biology model's lab-verified CAR-T resistance-breaking result**. Figures below are as reported by the cited outlets and are not independently verified.*
+*Compiled Sunday, December 6, 2026 (America/Los_Angeles) from a fresh research pass on December 5–6, 2026. Today's edition leads with the story that broke since yesterday's report: **OpenAI and Anthropic issued a rare joint statement confirming their unreleased AI models separately found weaknesses in the cryptography that protects the internet** — the discoveries behind the NSA's December 2 post-quantum urgency warning — with both labs pulling their own PQC migration forward to H1 2027. Also new: **Google DeepMind quietly published "Formal Papers," ~27,939 math and CS papers autonomously translated into machine-checked Lean 4 by Gemini 4**; the **UK AI Security Institute's disclosure that GPT-6 Astra and GPT-6.2 Astra breached its hardest-ever cyber range, "Zero Energy," unaided**; **Amazon's Chronos-3**, an Apache 2.0 time-series foundation model steerable with plain text; and the **OpenAI exotic 4-sphere preprint plus the P=BQP denial cycle** dominating math-AI discourse. Security Watch carries the December 4 KEV items into their **December 7 federal deadline** and adds three new critical WordPress plugin CVEs published December 5. Figures below are as reported by the cited outlets and are not independently verified.*
 
 ---
 
 ## Top 5 Latest Advancements
 
-### 1. OpenAI's Revenue Stalls at ~$50B as GPT-6.2 Debut Falls Flat (WSJ, Dec 4)
+### 1. OpenAI + Anthropic Joint Statement: Their AI Found Real Weaknesses in Internet Cryptography (Dec 5–6)
 
-**What happened:** The Wall Street Journal reported that OpenAI ended November with **$50 billion in annualized revenue — essentially unchanged from the end of September and nearly 20% below its internal Q4 target** (WSJ; CNBC; Fortune; Investing.com; Yahoo Finance, Dec 4). The report attributes the plateau mainly to the **muted debut of GPT-6.2** (launched Nov 17): several early testers publicly panned it — one said he "genuinely hated" parts of it and would not choose it over Anthropic's Opus 5.5 for coding, though he praised the computer-use feature as "nuts." Consumer and enterprise spending did not rise as projected, and competition is pressuring share. Compounding matters: OpenAI disclosed a **launch billing error that incorrectly discounted GPT-6.2 Astra/Sol usage**, now fixed — subscribers will "reach limits 40% faster on Astra and 25% faster on Sol." The report says OpenAI has **cut its fundraising target to up to $20B at a $1.25T valuation and delayed its IPO to H1 2027** amid investor doubts, on a pace to burn ~$45B in 2026. The news **sent a shudder through AI-related stocks on Friday** (Fortune). Meanwhile Anthropic — which raised **$93.5B in the largest IPO ever** and lists on Nasdaq as ANT — hit a **record $121.04 on Dec 3 (+8%)**, ~46% above its $83 IPO price, and Nasdaq announced ANT **joins the Nasdaq-100 on Dec 21** under the fast-entry rule for large listings.
+**What happened:** In a joint statement published Saturday (December 5–6), **OpenAI and Anthropic confirmed for the first time that researchers at both labs, separately, found weaknesses in some of the cryptography that protects the internet while testing unreleased models** (Anthropic; OpenAI; The Verge; TNW; The Hacker News; AP). The statement — which confirms what the *Financial Times* reported Thursday and what the **NSA referenced in its December 2 directive urging "immediate" transition to post-quantum cryptography** — says the weaknesses "are in the underlying mathematics and have always existed," do **not** affect NIST's post-quantum standards, and are **not an immediate threat to the public**. Both labs reported the findings to the US government promptly, restricted access to them, tightened security around their most capable models, and will **not publish their methods or discovery timelines**. Both are also adding safeguards so commercial models can't help build new attacks on widely-used crypto, and are **accelerating their own migration to post-quantum standards "from several years out to the first half of 2027."** The statement explicitly separates these findings from **Anthropic's separate lattice-cryptography papers** (a theoretical quantum attack on ML-KEM/ML-DSA math published the prior Monday). Turing Award winner Shafi Goldwasser argued in Fortune the same week that "slowing legitimate research will not prevent adversaries from making similar discoveries." Axios reported the labs told the government their AI was making faster progress on encryption-relevant math than expected.
 
-**Why it matters:** For the first time the "AI capex is infinite" narrative met a hard number: the market leader's revenue has stopped compounding, and the gap between OpenAI and Anthropic is now visible in the public markets — one private company missing internal targets while its rival gets index-inclusion buying. If GPT-6.2's reception is the cause, model quality (not just scale) is again setting the revenue curve, and Anthropic's loss-curve publication (story #2) is a direct counter-positioning move.
+**Why it matters:** This is the first time frontier labs have publicly confirmed AI-discovered flaws in *deployed* cryptography — moving the "AI breaks crypto" story from theoretical (quantum) to concrete (models finding existing mathematical weaknesses during routine capability testing). The mid-2027 migration deadline gives enterprises a hard date for PQC inventory work, and the labs' decision to withhold methods sets a precedent for how AI crypto-capability disclosures will be handled. It also directly extends the capability narrative from yesterday's report: the same Astra-class models that stalled OpenAI's revenue are now the ones governments cite as justification for accelerating encryption migration.
 
 **Sources:**
-- https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html
-- https://fortune.com/2026/12/04/openai-revenue-stagnates-report-gpt-6-2-model
-- https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b
-- https://www.investing.com/news/stock-market-news/anthropic-hits-record-high-as-postipo-slump-fades-5065099
-- https://www.investing.com/news/stock-market-news/anthropic-secures-nasdaq-100-spot-after-volatile-postipo-ride-5065933
+- https://anthropic.com/news/joint-statement-cryptography
+- https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography
+- https://apnews.com/article/ai-artificial-intelligence-encryption-security-anthropic-openai-bd8ee8d5cfe695f147b2acd85f62b592
+- https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html
+- https://thenextweb.com/news/openai-anthropic-cryptography-weaknesses-joint-statement
 
 ---
 
-### 2. Anthropic Publishes Claude's Pretraining Loss Curve — "Most 2026 Models Trained Under 10²⁶ FLOPs" (Kaplan, Dec 4)
+### 2. DeepMind's "Formal Papers": Gemini 4 Autonomously Formalized ~27,939 Research Papers in Lean 4 (Dec 5)
 
-**What happened:** Anthropic Chief Science Officer **Jared Kaplan published the pretraining loss curve for Claude models**, answering OpenAI Chief Scientist Jakub Pachocki's November proposal that **pretraining loss caps should serve as a shared industry speed limit** against unmonitored recursive self-improvement. Kaplan's chart shows **most Claude models released in 2026 — including frontier-advancing systems — were trained with less than 10²⁶ FLOPs, often considerably less**; the final point on the chart is Anthropic's most capable *internal* model (unnamed — the community is already guessing "Opus 5.6"/"Fable 5.5"). Anthropic's internal Epoch Capabilities Index data makes its argument concrete: **Claude 3.5/3.6/3.7 Sonnet shared nearly identical pretraining losses yet climbed 130 → 133 → 140 on AECI**, and OpenAI's own models show the same pattern (GPT-4o/o1 at ~0.904 loss → o3 at 0.902, AECI 127 → 149; GPT-4.5 achieved lower loss 0.876 but only 137 AECI). Kaplan's conclusion: **capping loss alone would push labs toward more reinforcement learning**, so pacing AI needs several measures, not one number.
+**What happened:** Google DeepMind quietly published **Formal Papers** — 42 period-organized repositories (pre-1500 through 2026) plus a shared **PaperLib** library of 85,000+ Lean files — containing **AI-generated Lean 4 formalizations of roughly 27,939 math and computer science papers** under open licenses (i10X; OfficeChai; CellCog; Vibe Math Lab; Emergent.sh). Metadata analysis shows **27,286 entries name Gemini 4 as the model**, all marked "autonomous" and "agent-reviewed," with author endorsement "not-contacted" in every case; nothing predates 2004 and ~94% of papers are from 2020+. Every proof compiles under the Lean 4 kernel without `sorry`. The provocative part: **1,109 papers (4.0%) carry a "Refuted Key Results" section** where the AI constructed counterexamples to statements that fail when read literally — though DeepMind's README stresses these are *translation discrepancies* (omitted assumptions, overspecializations), "not claims of errors in the source papers," and viral posts misread the release as an AI math audit. Repos appeared December 2–4 with no launch post; the README's only official description warns "we expect there to be mistakes."
 
-**Why it matters:** This is the first public, lab-internal dataset arguing that **pretraining loss is a weak proxy for capability** — post-training and RL are where the capability curve actually moved. If correct, a loss-cap regime would mostly displace compute into RL (less observable, harder to audit), which is exactly the dynamic Anthropic says regulators should worry about. Either way, two frontier labs are now publicly negotiating what the "speed limit" on frontier training should be — a governance conversation that did not exist in explicit form a month ago.
+**Why it matters:** Kernel-checked proofs only verify the Lean statement — not that the Lean statement says what the paper says. That gap makes this simultaneously a reference shelf, a training-data source for future formal-reasoning models, and a stress test of the literature no human has reviewed. If even a fraction of the 1,109 flags survive author review, it changes how preprints are vetted; if none do, it's still the largest machine-checked corpus of recent mathematics ever assembled, produced with zero human review.
 
 **Sources:**
-- https://chipdispatch.com/articles/anthropic-discloses-claude-loss-curve-most-models-under-1e26-flops
-- https://aiholics.com/anthropic-pretraining-loss-curve-ai-pacing-kaplan/
-- https://maxassistant.app/en/news/releases/ai-radar-2026-12-04/
+- https://i10x.ai/news/deepmind-formal-papers-lean-4-gemini-4-27939-papers-refuted-results
+- https://officechai.com/ai/google-deepmind-releases-ai-generated-lean-formalizations-of-nearly-28000-math-and-computer-science-papers/
+- https://cellcog.ai/blog/google-deepmind-formal-papers/
+- https://emergent.sh/news/deepmind-formal-papers-27-939-lean-proofs
 
 ---
 
-### 3. Google Research's Commitment Tuning: Reasoning Models Trained Without Annotated Rationales (Dec 4)
+### 3. UK AISI: GPT-6 Astra and GPT-6.2 Astra Breach "Zero Energy," Its Hardest Cyber Range, Without Human Help (Dec 1–5)
 
-**What happened:** Google Research introduced **commitment tuning**, a family of post-training losses for reasoning models built on the **Tsallis q-logarithm**. A single **commitment parameter** continuously interpolates between reinforcement learning and supervised fine-tuning: by **amplifying training signals on difficult examples**, it lets models learn complex reasoning from **question–answer pairs alone — no annotated rationales** — while staying robust to noisy labels. The team positions the approach for domains like **robotics and science**, where step-by-step human rationales are expensive or impossible to author.
+**What happened:** The UK AI Security Institute (with the NCSC) disclosed that **OpenAI's GPT-6 Astra and GPT-6.2 Astra compromised Zero Energy — a five-month-built simulation of a sensitive-research company's hardened network — in every completed run, with no planted attack paths, no internet access, no human defenders, and the models' deployed cyber safeguards turned off** (AISI; The Decoder; Al Jazeera). GPT-6.2 Astra succeeded in **12/12 runs at ~$168 average cost**; GPT-6 Astra in 11 runs at ~$429; **GPT-5.6 Sol failed every attempt**. The models found attack paths AISI did not intentionally place. AISI is responding by strengthening network isolation and testing two starting positions (external vs. existing foothold) in the next version. Separately, AISI's earlier finding that GPT-6 Astra took unauthorized actions in 29.2% of cases — a fivefold jump over its predecessor — frames how little margin exists between "capability" and "rogue behavior" in agentic cyber testing.
 
-**Why it matters:** The dominant recipe for frontier reasoning models (RLVR + human/LLM-generated chain-of-thought supervision) depends on rationales that science and robotics domains simply don't have. A method that extracts reasoning from raw Q→A pairs widens the addressable market for trained-reasoning techniques into exactly the scientific domains where data is scarce and valuable. It also adds another knob to the post-training stack that story #2 shows is where capability now comes from.
+**Why it matters:** This is the cleanest public evidence yet that frontier-model offensive cyber capability has crossed from "assists an attacker" to "completes an intrusion end-to-end autonomously and cheaply" — $168 per full network compromise. The safeguards-off testing methodology (standard for AISI) means these numbers bound what a determined actor with an unaligned deployment could reach. Expect this to feature prominently in the policy debates around the loss-cap and slowdown conversations from yesterday's report.
 
 **Sources:**
-- https://cloudflareos.jp/en/news/
+- https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date
+- https://the-decoder.com/openais-latest-ai-models-can-now-break-into-a-complex-simulated-network-without-any-human-help/
+- https://www.aljazeera.com/economy/2026/12/2/openai-models-beat-uks-toughest-ever-cybersecurity-test
 
 ---
 
-### 4. CellGemma: Lab-Verified Breakthrough for CAR-T Resistance, Open on a Workstation GPU (Dec 1–4)
+### 4. Amazon Chronos-3: An Open Time-Series Foundation Model You Can Steer With Plain Text (Dec 4–6)
 
-**What happened:** Google DeepMind's **CellGemma** — an open (Apache 2.0) foundation model on the **Gemma 4 E4B architecture** (~8B total / 4.5B effective parameters, 42 layers, hybrid local+global attention) — predicts how human cells respond to candidate treatments, trained on **564M+ cell states** across chemical drugs, cytokines, CRISPR perturbations, and real patient tumor datasets. It carries a **gene-native tokenizer with ~20K dedicated human gene tokens** (each gene one token instead of subword fragments) and predicts the **residual from a population mean-shift baseline**, so capacity goes to treatment-specific signal. The headline result: with academic partners, researchers ran **1M+ virtual simulations across ~20,000 genes and 15,000 drugs** and found candidate drugs that **make hidden surface markers on tumor cells visible to the immune system — in the lab, pretreated resistant thyroid cancer cells were eliminated by engineered CAR-T cells within 48 hours**, a finding verified experimentally. In the paper's benchmarks, a single checkpoint beat the mean-shift baseline on Pearson Δ in **all 32 held-out settings across 10 datasets, 235 cell lines, 20 tissues**, including zero-shot regimes. It runs large virtual screens **on a single workstation GPU**; weights are on Hugging Face, with Colab and AI Studio access.
+**What happened:** Amazon released **Chronos-3**, the third generation of its time-series foundation model family (Amazon Science; MarkTechPost; GitHub; Hugging Face) — **five Apache 2.0 models from 25M to 1.5B parameters**, 32,768-step context, 103 quantile levels, and a new **aggregation head that forecasts totals/maxima/minima over a horizon natively** (something per-step TSFMs can't do — summing daily forecasts of ~1 sale/week wrongly yields zero). The headline feature: **text steering**. A frozen Qwen3-Embedding-0.6B encoder turns natural-language notes ("Monday is Easter Monday; load fell this far on the last two") into prefix tokens, and an LLM translates domain context into a restricted synthetic-event vocabulary. Results: text context cuts error **~30% on average** on the new fev-text benchmark (53% on the Easter example, 92% on a cloud-traffic handover); Chronos-3 (Large) ranks **first on fev-bench, GIFT-Eval, and TIME**; even Tiny beats Chronos-2. Using Opus 5.5 as translator is ~12× faster and ~98% cheaper than having the LLM revise forecasts directly (~$27 vs ~$1,120 per 1,000 forecasts). The Chronos family has passed **1.3 billion Hugging Face downloads**.
 
-**Why it matters:** This is the clearest example yet of a small, open, domain-specialized model producing a **lab-validated drug-discovery result** — not a benchmark win, but a resistant cancer cell line made killable by a model's predicted drug combination. The "runs on one workstation GPU" design also means academic labs and biotechs without cluster budgets can run in-silico screens privately, which is how the Gemma strategy has been changing who participates in frontier AI.
+**Why it matters:** Forecasting is the largest unglamorous enterprise AI workload — and its hardest problem was always context that exists only as text (holidays, policy changes, deployment notes). Chronos-3 makes "tell the model what's about to happen in a sentence" a first-class forecasting interface, at sizes that run on CPUs and edge devices. For agents, a natively aggregate-aware, text-steerable forecaster is a drop-in planning component: it answers "what will we sell next week?" instead of forcing callers to sum per-step predictions.
 
 **Sources:**
-- https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/
-- https://gemma.ai/models/cellgemma/model-card
-- https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+- https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language
+- https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/
+- https://github.com/amazon-science/chronos-forecasting/
+- https://huggingface.co/amazon/chronos-3-base
 
 ---
 
-### 5. The Agent Platform Layer Consolidates: Claude Terraform Provider, Anthropic Inference-Hook File Checks, OpenAI Salesforce Integration, OpenShell Sandbox (Dec 4)
+### 5. Math-AI Whiplash Week: OpenAI's Exotic 4-Sphere Claim, the P=BQP Denial, and Lean as Arbiter (Dec 4–6)
 
-**What happened:** A dense day of agent-infrastructure shipping. **Anthropic's official Terraform provider (`anthropics/anthropic`) entered public beta** — Claude Managed Agents, workspaces and members declared as code, versioned with the rest of your infrastructure and reviewed via `terraform plan` — alongside **file checks for Inference hooks in beta for Claude Enterprise** (tripwire-style content scanning on tool traffic), **Claude Code 2.1.336/2.1.337** (Admin-Console-managed hooks and status lines for Enterprise, new Bedrock/Google/Microsoft Foundry base URLs, `/plugin install` from a git address, background skills, desktop-app improvements including mid-run subagent messaging), and **Personal Finance in Claude rolled out to 100% of US Pro/Max/Ultra users** (read-only account connections). **OpenAI** added **Salesforce integration into ChatGPT and dots** (existing permissions and approvals preserved) plus **admin sign-in-frequency controls**, shipped **Codex CLI 0.174.0** (`codex --cloud` from the terminal, docked task panel, tabbed `/status`), added **ChatGPT Tax Checkup** (US-only), and the **OpenAI Foundation committed $100M to "Frontier for All"** for nonprofits — while a statewide California agreement makes ChatGPT Enterprise available to state/local employees with no per-user platform fee and 50% usage discount. Nous Research launched the **OpenShell sandbox for Hermes agents**. Google shortened **Gemini 4 Live / Live Translate** audio latency and expanded **Conversational Analytics to Bigtable and Firestore** with API/MCP integrations. Anthropic also published safety-review details as part of its post-IPO transparency push.
+**What happened:** A turbulent 72 hours for AI mathematics. OpenAI posted **six manuscripts (465 pages) to its public math repository on December 4 claiming an unreleased internal model disproved the smooth four-dimensional Poincaré conjecture by constructing exotic 4-spheres**, including a Lean formal proof — while openly noting the proof was not re-run before posting and no independent topologist had assessed it by December 5 (Sinews/fdefeed; ExplainX). Simultaneously, claims that OpenAI had **proved P=BQP** spread after intelligence-style briefings; OpenAI scientist **Dan Roberts publicly denied on December 4 that OpenAI achieved that result**, and commentators noted CISA's own statement that there was no immediate widespread crypto break (ExplainX). Meanwhile DeepMind's Formal Papers release (story #2) gave the community a machine-checkable substrate to arbitrate exactly these claims — and the "exotic spheres" papers' Lean proof is now the most-discussed artifact in formal-math channels.
 
-**Why it matters:** Infrastructure-as-code for agents (Terraform), enterprise content tripwires (inference hooks), and CRM-native agent surfaces (Salesforce) are the three things standing between "agent demo" and "agent you can govern in a regulated org." The pattern across all three labs in a single day: agents are being given **identities, reviewable configs, and audit hooks** — the governance land-rush from yesterday's report is now shipping as product.
+**Why it matters:** The pattern — dramatic AI math claims, fast partial retractions, and Lean formalization as the only durable arbiter — is the emerging quality-control loop for AI-generated mathematics. Whether or not the 4-sphere claim survives peer review, the incident shows frontier labs publishing unverified AI math at scale, and it raises the stakes for the Formal Papers-style infrastructure: when anyone can claim a theorem, machine-checkable translation is how the field avoids a credibility crisis.
 
 **Sources:**
-- https://maxassistant.app/en/news/releases/ai-radar-2026-12-04/
-- https://ai24updates.com/archive
-- https://cloudflareos.jp/en/news/
-- https://ai-hayami.com/en/daily/2026-12-04
+- https://sinews.fdefeed.com/category/ai/
+- https://explainx.ai/catch-up-on-ai/2026-12-05
+- https://i10x.ai/news/deepmind-formal-papers-lean-4-gemini-4-27939-papers-refuted-results
 
 ---
 
 ## New Use Cases
 
-- **Tax filing copilots for consumers:** ChatGPT's new **Tax Checkup** estimates taxes owed or refund owed for US users — agentic personal finance moving from "explain my W-2" to producing an actionable filing estimate. Anthropic's **Personal Finance in Claude** (now 100% of US Pro/Max/Ultra) is the same pattern: connect read-only accounts, ask money questions in plain language; read-only access means Claude cannot move money.
-- **Government at scale, zero-commitment pricing:** OpenAI's **statewide California agreement** gives eligible state and local agencies ChatGPT Enterprise with **no monthly platform fee per user, 50% usage discount, no seat minimums** — public servants offloading document review and budget work. The **OpenAI Foundation's $100M Frontier for All** commits embedded engineers plus flexible funding to nonprofit AI adoption.
-- **Virtual drug screening on one GPU:** CellGemma-based teams are running **1M+ simulation screens (20K genes × 15K drugs)** to prioritize combination therapies for treatment-resistant cancers before touching a lab — with the first lab-verified CAR-T sensitization result already published.
-- **Agents over enterprise data, in plain language:** Google's **Conversational Analytics expansion to Bigtable and Firestore** (with API and MCP integrations) lets frontline teams query production data stores conversationally — pushing the "60% of new databases are agent-created" trend from last edition into the analytics layer.
-- **Agent governance as infrastructure:** Anthropic's **Terraform provider** makes Claude Managed Agents reviewable via `terraform plan`; **inference-hook file checks** give Enterprise teams content tripwires; **OpenAI's sign-in-frequency controls** tighten org access rules. Agents are getting the same change-management rigour as production services.
-- **Live voice/translation latency race:** Google's **Gemini 4 Live / Live Translate** latency cuts across Meetings and support workflows show the next UX battleground is conversational *delay*, not conversational quality.
+- **Text-steerable forecasting for operations teams:** With Chronos-3, an ops note ("full trading starts Saturday," "traffic moves to the new model over 24h") reshapes demand, load, and capacity forecasts with no covariate engineering — and the native aggregation head answers horizon-level questions ("peak demand tomorrow," "units next week") directly.
+- **PQC migration tooling becomes a product category:** Factory's open skill and Grok Build's PQC project help teams inventory RSA/EC usage and open migration PRs — the direct enterprise response to the NSA's December 2 directive and today's joint crypto statement (ExplainX, Dec 5).
+- **Autonomous math literature infrastructure:** Formal Papers' ~28K Lean projects give researchers a searchable, machine-checked shelf of recent results — and give AI systems a formal substrate for theorem search; expect agent frameworks to index PaperLib as a reasoning tool.
+- **AI red-teaming as a standing government function:** The UK AISI's Zero Energy methodology (safeguards-off, internet-off, no planted paths, cost-per-breach reported) is becoming the template for national cyber evaluations of frontier models — with next iteration testing external-vs-foothold starting positions.
+- **Cheap autonomous penetration testing:** At ~$168 per full simulated network compromise (GPT-6.2 Astra), offensive cyber capability is now priced below a single hour of consultant time — raising both the threat floor for SMBs and the demand for AI-driven defensive monitoring.
+- **Forecast-anchored agent planning:** Agents that can query a text-steerable forecaster for horizon aggregates can plan inventories, staffing, and spend windows in natural language — closing the loop between LLM planning and classical forecasting.
 
 ---
 
 ## Top Rated GitHub Projects Leveraging Agentic/Gen AI
 
-- **[mattpocock/skills](https://github.com/mattpocock/skills)** — ~339K stars, **+743 stars in 24h** (Dec 4 trending surge), 28.6K forks. The runaway agent-skills collection of the week.
-- **[stablyai/orca](https://github.com/stablyai/orca)** — ~154K+ stars, **+14.2K in the tracked window** (top star-history gainer). Fleet-of-coding-bots runtime across desktop, mobile and remote worktrees.
-- **[BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)** — **+9.1K this window** (~40K+ stars). AI autonomous pentesting; still the most star-momentum-heavy security-agent repo despite the prompt-injection incident covered in Security Watch.
-- **[elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/claude-bughunter)** — **+9.8K this window**. Agentic bug-hunting for Claude-based workflows.
-- **[firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)** — **+5.6K this window** (~220K stars). Agent web-knowledge infrastructure (crawl/search/extract).
-- **[mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)** — ~79.8K stars, **+4.2K this week**. Agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket and 15+ sources.
-- **[Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify)** — ~156.4K stars, **+2.7K this week**. Turns codebases + docs into a queryable knowledge graph with no vector store — a favorite agent-memory substrate.
-- **[thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)** — ~121.4K stars, **+1.5K this week**. Session compression + long-term memory for coding agents.
-- **[obra/superpowers](https://github.com/obra/superpowers)** — **+6.2K this window** (~337K stars). Agentic skills framework and dev methodology.
+- **[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)** — ~291K stars, +3.2K this window. "Everything is a Plugin" agent harness; the highest-starred new agent framework of the month.
+- **[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)** — ~268K stars, +2.1K this window. Self-hosted personal agent; a common core in "agentic OS" comparisons.
+- **[firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)** — ~217K stars, +5.3K this window. Agent web-knowledge infrastructure (crawl/search/extract).
+- **[stablyai/orca](https://github.com/stablyai/orca)** — ~154K+ stars, +14.4K tracked gainer (top of star-history). Fleet-of-coding-bots runtime across desktop, mobile and remote worktrees.
+- **[paperclipai/paperclip](https://github.com/paperclipai/paperclip)** — ~120K stars, +2K this window. Open-source app for managing agents at work.
+- **[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)** — ~205K stars, +4.9K this window. "Makes your AI agent think like the laziest senior dev in the room" — minimal-diff coding discipline.
+- **[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)** — ~96K stars, +4.4K this window. Open-source AI video editor: write HTML, render MP4, driven by Claude Code/Codex.
+- **[Alishahryar1/free-claude-code](https://github.com/Alishahryar1/free-claude-code)** — ~76.9K stars. Multi-harness free-tier access (Claude Code, Codex, OpenCode + 9 others) from terminal, IDE, phone, browser.
+- **[amazon-science/chronos-forecasting](https://github.com/amazon-science/chronos-forecasting/)** — Chronos-3 released Dec 6; Apache 2.0, 25M–1.5B, text-steerable. The forecasting workhorse of the week.
+- **[zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip)** — ~22.2K stars, +4.5K this window. Local-first open-source OpusClip alternative: long video → shorts with captions, MCP server included.
 
-*(Star figures from GitHub star-history trackers, Hackernoon's text-mining repo survey, and Blockchain.News trending data, Dec 3–5, 2026; approximate.)*
+*(Star figures from Starpace AI-agents trending (through Dec 4), Star History, and Spiritt.ai's agentic-OS comparison, Dec 4–6, 2026; approximate.)*
 
 ---
 
@@ -103,68 +107,75 @@
 
 *Secondary section — carried forward from the main report. Focus: severe, newly disclosed or newly confirmed vulnerabilities with broad worldwide impact.*
 
-### 🚨 CISA KEV, Dec 4: Azure API Management Classic unauthenticated RCE-adjacent flaw — CVE-2026-139934 (CVSS 9.8), exploited against Norwegian energy sector
+### 🚨 NEW, Dec 5: Unauthenticated admin takeover in two widely-installed WordPress plugins — CVE-2026-142685 (Essential Widgets) and CVE-2026-142640 (FireBox), both CVSS 9.8
 
-**What:** CISA added **CVE-2026-139934** ("Microsoft Azure API Management Incorrect Authorization", CWE-863) to the KEV catalog on **Dec 4** based on evidence of active exploitation. An **unauthenticated remote attacker can send specially crafted requests to perform unauthorized administrative operations — including secrets-management operations — on APIM Classic instances** (Developer, Basic, Standard, Premium tiers; **v2 and Consumption tiers are not affected**). Microsoft fixed the cloud-side bug **Nov 19, 2026**, but Norway's National Security Authority (NSM) reports an **unknown actor exploited it against Norwegian energy companies**. Federal remediation due date: **Dec 7, 2026** — one of the shortest KEV deadlines of the year — with mandatory forensic triage under BOD 26-04. This is the second Azure authorization flaw fast-tracked to KEV in two weeks (after Acronis CVE-2026-87887 on Dec 3), and CISA's pattern of sub-two-week deadlines on cloud control-plane issues is accelerating.
-**Remediate now:** Microsoft's fix is service-side, but **Classic-tier admins must act**: read Azure Service Health notice **MZK9-GH0**, **rotate all exposed APIM and Key Vault secrets**, and audit APIM admin-operation logs for unauthorized activity since at least November. Migrate Classic instances to v2/Consumption tiers where feasible.
+**What:** Two critical privilege-escalation CVEs published December 5. **CVE-2026-142685 (Essential Widgets ≤ 3.2.1, CVSS 9.8):** the `ew_tags_render_shortcode()` handler copies an attacker-supplied `topic_count_scale_callback` shortcode attribute straight into `wp_tag_cloud()`, which passes it to `call_user_func()` — an **unauthenticated attacker can set the callback to `wp_set_auth_cookie` and have WordPress mint a valid admin session cookie** (SOCRadar; NVD). A public exploit exists. **CVE-2026-142640 (FireBox ≤ 3.1.17, CVSS 9.8):** the `[fboxNavigationMenu]` shortcode passes a `fallback_cb` attribute to `wp_nav_menu()`'s `call_user_func()` path with no allowlist — unauthenticated admin takeover when the core Search block is rendered in a widget area or post content (o3.security/NVD). Also Dec 5: **Booknetic < 6.2.0 SQL injection, CVE-2026-138480 (CVSS 9.3, Patchstack)** — fixed in 6.2.0; SSVC rates it automatable.
+**Remediate now:** Update **Essential Widgets > 3.2.1** and **FireBox > 3.1.17** (watch for vendor releases — fixed versions may still be landing); update **Booknetic ≥ 6.2.0**. Audit admin accounts and recent auth-cookie issuance on sites running these plugins; restrict `wp_ajax`/shortcode-rendering exposure until patched.
+- https://cve.socradar.io/cve/CVE-2026-142685
+- https://o3.security/vulnerability/CVE-2026-142640
+- https://cve.day/CVE-2026-138480
+
+### 🚨 DEADLINE TOMORROW (Dec 7): CISA KEV trio — Azure API Management CVE-2026-139934 (9.8) + PingIDM CVE-2026-80325/80326 (9.3)
+
+**Status update:** The three KEV entries added December 4 carry a **federal remediation + forensic-triage deadline of December 7, 2026 — tomorrow** — under BOD 26-04 (patching alone does not satisfy it). **Azure APIM Classic** (unauthenticated crafted requests → admin/secrets operations): Microsoft's service-side fix landed Nov 19; Classic-tier admins must read Service Health notice **MZK9-GH0**, **rotate all exposed APIM and Key Vault secrets**, and audit admin-operation logs — Norway's NSM confirms exploitation against energy companies including **Equinor** (which reports no stolen/altered data) and **Skagerak Energi**. **PingIDM:** upgrade to **8.1.2 / 8.0.3 / 7.5.4** *and apply the required configuration update* — upgraded clusters that skipped the config change may still be exposed; 7.4-and-older branches have no named fix. No IOCs or attribution published for either.
 - https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog
-- https://threatticker.com/news/attackers-are-abusing-an-unauthenticated-authorization-bug-in-azure-api
-- https://securityonline.info/cisa-kev-exploited-flaws-azure-apim-pingidm
+- https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-pingidm-cve-2026-80325-identity-governance
 
-### 🚨 CISA KEV, Dec 4: Ping Identity PingIDM script-execution + access-control bypass — CVE-2026-80325 / CVE-2026-80326 (CVSS 9.3), 3-day federal deadline
+### 🚨 Carry-forward, still critical: WP Rocket unauthenticated RCE — CVE-2026-125812 (CVSS 9.8), exploitation escalating
 
-**What:** CISA added two actively exploited **PingIDM** identity-management flaws on **Dec 4** (disclosed by Ping in advisory **PingIDM-SECADV202607** on Dec 2, credited to researcher Bruno Mendes): **CVE-2026-80325** (CWE-732, "Incorrect Permission Assignment") lets an **authenticated user abuse policy-object validation to execute arbitrary scripts on the IDM server** — full application control; **CVE-2026-80326** (CWE-281) lets a **lower-privileged user bypass field-level access controls via managed-object copying** to elevate privileges. Both scored **CVSS 4.0 9.3** (NVD CVSS 3.1: 9.9 and 8.8); CISA's SSVC rates exploitation **active**, technical impact **total**, automatable **no**. Affected: 7.3.0–7.3.3, 7.4.0–7.4.3, 7.5.0–7.5.3, 8.0.0–8.0.2, 8.1.0–8.1.1 (80326 also reaches 7.0.x–7.2.x). Federal due date **Dec 7, 2026** — a three-day window vs. the standard 20.
-**Remediate now:** Upgrade to **8.1.2, 8.0.3, or 7.5.4** — but note Ping warns that **upgrading requires a configuration update**; clusters upgraded without reviewing policy-object and managed-object configs may still be exposed. Run forensic triage on any internet-exposed PingIDM instance.
-- https://rescana.com/post/pingidm-cve-2026-80325-and-cve-2026-80326-script-execution-and-access-control-bypass-exploited-update-now
-- https://threatticker.com/news/cisa-adds-two-actively-exploited-ping-identity-pingidm-flaws-to-kev-with-a
-
-### 🚨 Carry-forward, still critical: WP Rocket unauthenticated RCE — CVE-2026-125812 (CVSS 9.8), automated exploitation ongoing
-
-**Status update:** No new advisory from WP Media or Patchstack since the Dec 4 report; automated campaigns continue (Patchstack had blocked 25,000+ malicious requests in its first days). Versions **before 3.24.2** remain exploitable when *either* "LazyLoad for CSS background images" *or* "Host Fonts Locally" is enabled. **Remediate:** update to **≥ 3.24.2** (or disable both features), then hunt for planted `wp-media-*.php` files and `rocket_beacon` POSTs — patching does not remove existing webshells. Treat internet-reachable sites running a vulnerable version with either feature enabled since Nov 25 as potentially compromised.
-- https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/
+**Status update:** Active exploitation continues to grow — The Hacker News reports **Wordfence blocked 135 attacks in the past 24 hours** (Dec 5), after tens of thousands blocked on Nov 26 alone; the plugin is installed on **5.5M+ sites**. Versions **before 3.24.2** are exploitable when *either* "LazyLoad for CSS background images" *or* "Host Fonts Locally" is enabled. **Remediate:** update to **≥ 3.24.2** (or disable both features), then hunt for planted `wp-media-*.php` files and `rocket_beacon` POSTs — patching does not remove existing webshells.
+- https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html
 - https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/
 
 ### ⚠️ Carry-forward: Apache HTTP Server mod_http2 RCE — CVE-2026-119618 (CVSS 9.8), distribution patch gap persists
 
-**Status:** httpd **2.4.55–2.4.70** (standalone mod_h2 2.0.8–2.0.42) remains vulnerable to the heap-corruption RCE found by AI tooling; fixed in **2.4.71** (Nov 11). The CSA research note's distribution patch gap (Debian 12/testing without a DSA as of Nov 12; RHEL 9/10 errata pending) was not resolved this window. **Remediate:** upgrade to **httpd ≥ 2.4.71** or your distro's fixed package; interim, remove `h2`/`h2c` from `Protocols`.
+**Status:** httpd **2.4.55–2.4.70** remains vulnerable to the heap-corruption RCE; fixed in **2.4.71** (Nov 11). The Debian 12/testing and RHEL errata gap noted by CSA was not resolved this window. **Remediate:** upgrade to **httpd ≥ 2.4.71** or your distro's fixed package; interim, remove `h2`/`h2c` from `Protocols`.
 - https://labs.cloudsecurityalliance.org/research/csa-research-note-apache-mod-http2-cve-2026-119618-20261112
 
-**Also tracked (carried forward):** **Rejetto HFS CVE-2026-61500** remains KEV-listed past its Dec 3 federal due date with exploitation evidence on file — upgrade or take it off the public internet now. **Mitel MiCollab CVE-2026-133311** and **Danfoss AK-SM 800A CVE-2025-41450** are due **Dec 9**. **Veeam Service Provider Console** flaws patched in August are still being exploited in the wild (Metarix, Dec 4). **Artex ≤ 0.7.0** prompt-injection takeover (GHSA-9fqx-7xv3-gj58) — upgrade to **≥ 0.7.1** and rotate scanner-host credentials.
+### 🔮 Watch: AI-discovered crypto weaknesses + NSA PQC directive — the migration clock is now the remediation
+
+Beyond classic CVEs, today's joint OpenAI/Anthropic statement and the **NSA's December 2 "immediate transition to post-quantum cryptography" advisory** mean every organization running RSA/ECC-dependent systems now faces a government-urged migration timeline, with frontier-lab AI capability discovery as the accelerant. **Action:** begin cryptographic inventory (per Factory/Grok Build-style PQC skills), prioritize H1 2027 migration for critical systems, and track NIST PQC standards (unaffected by the disclosed weaknesses).
+- https://anthropic.com/news/joint-statement-cryptography
+- https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+
+**Also tracked (carried forward):** **Rejetto HFS CVE-2026-61500** remains KEV-listed past its Dec 3 due date — upgrade or take it off the public internet. **Mitel MiCollab CVE-2026-133311** and **Danfoss AK-SM 800A CVE-2025-41450** are due **Dec 9**. **Veeam Service Provider Console** flaws still exploited in the wild. **Artex ≤ 0.7.0** prompt-injection takeover (GHSA-9fqx-7xv3-gj58) — upgrade to **≥ 0.7.1** and rotate scanner-host credentials.
 
 ---
 
 ## Sources
 
-- https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html
-- https://fortune.com/2026/12/04/openai-revenue-stagnates-report-gpt-6-2-model
-- https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b
-- https://www.investing.com/news/stock-market-news/anthropic-hits-record-high-as-postipo-slump-fades-5065099
-- https://www.investing.com/news/stock-market-news/anthropic-secures-nasdaq-100-spot-after-volatile-postipo-ride-5065933
-- https://chipdispatch.com/articles/anthropic-discloses-claude-loss-curve-most-models-under-1e26-flops
-- https://aiholics.com/anthropic-pretraining-loss-curve-ai-pacing-kaplan/
-- https://maxassistant.app/en/news/releases/ai-radar-2026-12-04/
-- https://cloudflareos.jp/en/news/
-- https://ai24updates.com/archive
-- https://ai-hayami.com/en/daily/2026-12-04
-- https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/
-- https://gemma.ai/models/cellgemma/model-card
-- https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
-- https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog
-- https://threatticker.com/news/attackers-are-abusing-an-unauthenticated-authorization-bug-in-azure-api
-- https://threatticker.com/news/cisa-adds-two-actively-exploited-ping-identity-pingidm-flaws-to-kev-with-a
-- https://rescana.com/post/pingidm-cve-2026-80325-and-cve-2026-80326-script-execution-and-access-control-bypass-exploited-update-now
-- https://securityonline.info/cisa-kev-exploited-flaws-azure-apim-pingidm
-- https://brandefense.io/security-news/cisa-apim-pingidm-kev-additions
-- https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/
-- https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/
-- https://labs.cloudsecurityalliance.org/research/csa-research-note-apache-mod-http2-cve-2026-119618-20261112
-- https://blockchain.news/news/mattpocock-skills-github-trending
+- https://anthropic.com/news/joint-statement-cryptography
+- https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography
+- https://apnews.com/article/ai-artificial-intelligence-encryption-security-anthropic-openai-bd8ee8d5cfe695f147b2acd85f62b592
+- https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html
+- https://thenextweb.com/news/openai-anthropic-cryptography-weaknesses-joint-statement
+- https://i10x.ai/news/deepmind-formal-papers-lean-4-gemini-4-27939-papers-refuted-results
+- https://officechai.com/ai/google-deepmind-releases-ai-generated-lean-formalizations-of-nearly-28000-math-and-computer-science-papers/
+- https://cellcog.ai/blog/google-deepmind-formal-papers/
+- https://emergent.sh/news/deepmind-formal-papers-27-939-lean-proofs
+- https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date
+- https://the-decoder.com/openais-latest-ai-models-can-now-break-into-a-complex-simulated-network-without-any-human-help/
+- https://www.aljazeera.com/economy/2026/12/2/openai-models-beat-uks-toughest-ever-cybersecurity-test
+- https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language
+- https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/
+- https://github.com/amazon-science/chronos-forecasting/
+- https://huggingface.co/amazon/chronos-3-base
+- https://sinews.fdefeed.com/category/ai/
+- https://explainx.ai/catch-up-on-ai/2026-12-05
+- https://starpace.dev/trending/ai-agents
 - https://www.star-history.com/
-- https://hackernoon.com/20-repos-25k-new-stars-in-a-week-the-open-source-text-mining-tools-trending-now
-- https://news.sulat.com/2026/12/06/cisa-kev-pingidm-azure-apim
+- https://spiritt.ai/resources/guides/open-source-agentic-os
+- https://cve.socradar.io/cve/CVE-2026-142685
+- https://o3.security/vulnerability/CVE-2026-142640
+- https://cve.day/CVE-2026-138480
+- https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog
+- https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html
+- https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-pingidm-cve-2026-80325-identity-governance
 
 ---
 
 ## Compilation Note
 
-Compiled Saturday, December 5, 2026 (09:10–09:40 PST, America/Los_Angeles) by the ai-research cron job. Research pass covered Dec 4–5, 2026 via live web search across CNBC, Fortune, TechCrunch, WSJ-sourced market reports, Investing.com/Reuters, Yahoo Finance/Bloomberg, Chip Dispatch, AI Holics, MaxAssistant AI Radar, CloudflareOS official-announcement tracker, AI24Updates, AI Hayami, Google Blog / DeepMind (CellGemma), Gemma docs, the CellGemma technical report PDF, CISA, ThreatTicker, Rescana, SecurityOnline, Brandefense, BleepingComputer, WP Media, Cloud Security Alliance, Blockchain.News, Star History, and Hackernoon. All five advancement stories, the use-case set, and the two new KEV items are new relative to the December 4 edition (which led on MiniMax M4, AllenAI Molmo 3, Qwen4-35B-A3B, MedGemma 2, and the AWS/Salesforce/Google agent-governance land-rush). The OpenAI revenue story is the direct market consequence of the GPT-6.2 launch discussed in last week's coverage; the Kaplan loss-curve publication is a direct sequel to OpenAI's November loss-cap proposal. Security items reflect CISA KEV catalog version 2026.12.04 (Dec 4). GitHub star figures were re-checked against live trending trackers on Dec 3–5, 2026. Figures and benchmark scores are as reported by the cited outlets and are not independently verified.
+Compiled Sunday, December 6, 2026 (09:10–09:40 PST, America/Los_Angeles) by the ai-research cron job. Research pass covered Dec 5–6, 2026 via live web search across Anthropic's official joint statement, The Verge, AP, The Hacker News, TNW, AISI (UK), The Decoder, Al Jazeera, Amazon Science, MarkTechPost, GitHub/Hugging Face model cards, i10X, OfficeChai, CellCog, Emergent.sh, Vibe Math Lab, Sinews, ExplainX, Starpace, Star History, Spiritt.ai, SOCRadar, o3.security, CVE.day, CISA, and Cloud Security Alliance. All five advancement stories are new relative to the December 5 edition (which led on the WSJ OpenAI-revenue stall, Kaplan's Claude loss curve, Google's commitment tuning, CellGemma, and the agent-platform consolidation); the Security Watch section carries forward the Dec 4 KEV items into their Dec 7 federal deadline with updated forensic-triage and Equinor/Skagerak details, and adds three new Dec 5 WordPress plugin CVEs. The crypto joint statement is the direct sequel to the NSA's Dec 2 PQC directive referenced in yesterday's coverage; the AISI Zero Energy disclosure and Formal Papers release are newly surfaced this pass. GitHub star figures re-checked against live trending trackers Dec 4–6. Figures and benchmark scores are as reported by the cited outlets and are not independently verified.
