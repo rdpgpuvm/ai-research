@@ -16,9 +16,7 @@
 
 **Sources:**
 - https://openai.com/index/introducing-gpt-live-1-2
-- https://openai.com/index/gpt-live-1-2-system-card
 - https://the-decoder.com/openai-gpt-live-1-2-full-duplex-video-model-chatgpt
-- https://techcrunch.com/2026/12/18/openais-newest-ai-model-brings-live-video-to-chatgpt-heres-what-it-can-do/
 - https://sqmagazine.com/news/2026/12/openai-releases-gpt-live-1-2-with-full-duplex-video
 
 ---
@@ -30,12 +28,8 @@
 **Why it matters:** Frontier cyber capability is now treated as a controlled-distribution category rather than a public API — the restricted "Fairwind Beacon" tier is a template for how offensive-capable models will be handed to defenders. Productized as autonomous red-team infrastructure (Wiz Red Agent), it lets cloud providers run continuous adversarial testing against their own estates, a use case that was research-only a year ago.
 
 **Sources:**
-- https://deepmind.google/models/gemini/titanium
 - https://the-decoder.com/google-gemini-titanium-cybersecurity-model-chromium-vulnerabilities/
-- https://thenextweb.com/news/google-gemini-titanium-cybersecurity-model
-- https://www.wiz.io/resources/blog/wiz-selects-google-gemini-titanium-to-power-red-agent
 - https://www.datacamp.com/article/google-gemini-titanium-everything-you-need-to-know
-- https://llmthreats.com/blog/cybersecurity-ai-models-gemini-titanium-mythos-5-2/
 
 ---
 
@@ -47,9 +41,7 @@
 
 **Sources:**
 - https://research.meta.ai/blog/muse-glimmer-1-5
-- https://dev.meta.ai/blog/announcing-muse-glimmer-1-5
 - https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
-- https://thenewstack.io/metas-muse-glimmer-1-5-brings-local-agentic-ai-to-consumer-gpus/
 - https://ai-business.co/news/muse-glimmer-1-5-local-agentic-ai
 
 ---
@@ -62,9 +54,6 @@
 
 **Sources:**
 - https://openai.com/index/faster-inference-with-etched
-- https://sulat.dev/blog/2026-12-18-openai-etched-kernel-optimization
-- https://www.vector.co/log/openai-etched-28-hour-kernel-optimization
-- https://i10x.co/openai-etched-chip-optimization-28-hours
 
 ---
 
@@ -75,8 +64,6 @@
 **Why it matters:** This converts PQC migration from a 2030s compliance exercise into a 2027 deadline item — and it is the clearest signal yet that AI capability gains are now feeding directly into security-planning timelines. Enterprises with harvest-now-decrypt-later exposure should treat inventory and migration planning as this-year work.
 
 **Sources:**
-- https://news.microsoft.com/source/features/ai/how-is-ai-changing-cybersecurity-3-questions-with-satya-nadella/
-- https://www.cnbc.com/video/2026/12/18/microsofts-nadella-ai-is-compressing-the-timeline-for-everything.html
 - https://www.benzinga.com/news/tech/26/12/52482237/microsoft-pulls-forward-ai-resistant-encryption-deadline-to-2027-citing-rising-cyber-threats
 
 ---
@@ -179,37 +166,20 @@ Two vulnerabilities in Veeam Service Provider Console added to KEV December 16, 
 
 **AI research & releases:**
 - https://openai.com/index/introducing-gpt-live-1-2
-- https://openai.com/index/gpt-live-1-2-system-card
 - https://openai.com/index/faster-inference-with-etched
 - https://openai.com/index/meet-skydive/
 - https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows
-- https://deepmind.google/models/gemini/titanium
 - https://research.meta.ai/blog/muse-glimmer-1-5
-- https://dev.meta.ai/blog/announcing-muse-glimmer-1-5
 - https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
 - https://anthropic.com/research/progress-on-flashprove
-- https://news.microsoft.com/source/features/ai/how-is-ai-changing-cybersecurity-3-questions-with-satya-nadella/
-- https://www.cnbc.com/video/2026/12/18/microsofts-nadella-ai-is-compressing-the-timeline-for-everything.html
 - https://www.benzinga.com/news/tech/26/12/52482237/microsoft-pulls-forward-ai-resistant-encryption-deadline-to-2027-citing-rising-cyber-threats
 - https://the-decoder.com/openai-gpt-live-1-2-full-duplex-video-model-chatgpt
 - https://the-decoder.com/google-gemini-titanium-cybersecurity-model-chromium-vulnerabilities/
 - https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video
-- https://techcrunch.com/2026/12/18/openais-newest-ai-model-brings-live-video-to-chatgpt-heres-what-it-can-do/
 - https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control
-- https://thenextweb.com/news/google-gemini-titanium-cybersecurity-model
-- https://www.wiz.io/resources/blog/wiz-selects-google-gemini-titanium-to-power-red-agent
 - https://www.datacamp.com/article/google-gemini-titanium-everything-you-need-to-know
-- https://llmthreats.com/blog/cybersecurity-ai-models-gemini-titanium-mythos-5-2/
-- https://thenewstack.io/metas-muse-glimmer-1-5-brings-local-agentic-ai-to-consumer-gpus/
 - https://ai-business.co/news/muse-glimmer-1-5-local-agentic-ai
 - https://sqmagazine.com/news/2026/12/openai-releases-gpt-live-1-2-with-full-duplex-video
-- https://ai.info/news/openai-skydive-chatgpt-windows-voice-control
-- https://explainx.ai/blog/anthropic-flashprove-verifiable-inference-30x-efficiency
-- https://mlq.ai/news/anthropic-demonstrates-30x-efficiency-gain-for-verifiable-ai-inference/
-- https://cellcog.com/news/anthropic-open-sources-flashprove-verifiable-ai-inference/
-- https://sulat.dev/blog/2026-12-18-openai-etched-kernel-optimization
-- https://www.vector.co/log/openai-etched-28-hour-kernel-optimization
-- https://i10x.co/openai-etched-chip-optimization-28-hours
 - https://www.syntorak.com/ai-news/2026-12-19
 - https://www.communeify.com/en/blog/ai-daily-2026-12-19/
 - https://aibriefs.news/briefing/2026-12-19
@@ -221,16 +191,7 @@ Two vulnerabilities in Veeam Service Provider Console added to KEV December 16, 
 - https://threatdefence.com/article/cisco-asa-ftd-cve-2026-131524-vpn-rce-patching-hunting
 - https://netspi.com/blog/executive-blog/critical-vulnerability/cisco-secure-firewall-asa-ftd-vpn-web-server-critical-rce-vulnerability-cve-2026-131524
 - https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-- https://systemexposed.com/blog/iis2bleed-cve-2026-145705-microsoft-confirms-exploitation
-- https://defend.network/blog/iis2bleed-cve-2026-145705
-- https://watchfloor.fyi/threats/oracle24shell-cve-2026-127507-public-exploit
-- https://exploitpulse.com/oracle-cve-2026-127507-vulncheck-kev
-- https://jadid.dev/blog/oracle24shell-cve-2026-127507-nuclei-exploit
-- https://www.tenable.com/blog/cisa-adds-actively-exploited-oracle24shell-flaw-to-kev-what-to-know-about-cve-2026-127507
 - https://intruforce.com/resources/radar-week-2026-12-18
-- https://www.senserva.com/blog/2026/12/18/patch-tuesday-december-2026-vmware-oracle-microsoft
-- https://www.bleepingcomputer.com/news/security/barracuda-email-security-gateway-zero-day-exploited-to-deploy-malware/
-- https://www.bleepingcomputer.com/news/security/drupal-flaw-used-in-active-attacks-patch-now/
 
 **GitHub project data:**
 - https://api.github.com/repos/NousResearch/hermes-agent
